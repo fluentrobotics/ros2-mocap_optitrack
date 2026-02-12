@@ -28,5 +28,5 @@ natnet_client:
     take_name: ""
 
     ros_global_frame_id: "map"
-    object_mocap_num_ids: [0]
-    object_ros_frame_ids: ["base_link"]
+    object_mocap_num_ids: [0, 2]
+    object_ros_frame_ids: ["base_link", "object"]
