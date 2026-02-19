@@ -77,7 +77,7 @@ MoCapPublisher::MoCapPublisher() : Node("natnet_client") {
 }
 
 // Method that send over the ROS network the data of a rigid body
-void MoCapPublisher::sendRigidBodyMessage(double cameraMidExposureSecsSinceEpoch,
+void MoCapPublisher::sendRigidBodyMessage([[maybe_unused]] double cameraMidExposureSecsSinceEpoch,
                                           sRigidBodyData* bodies_ptr,
                                           int nRigidBodies) {
   std::vector<sRigidBodyData> bodies;
