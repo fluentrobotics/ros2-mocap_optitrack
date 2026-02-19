@@ -18,15 +18,12 @@ MoCapNatNetClient::MoCapNatNetClient(MoCapPublisher* _moCapPublisher)
     g_connectParams.serverDataPort = moCapPublisher->getServerDataPort();
     g_connectParams.serverCommandPort = moCapPublisher->getServerCommandPort();
 
-    std::string serverAddress_s = moCapPublisher->getServerAddress();
-    char* serverAddress = (char*) malloc(serverAddress_s.length()*sizeof(char));
-    strcpy(serverAddress, serverAddress_s.c_str());
-    g_connectParams.serverAddress = (const char*) serverAddress;
+    // Keep address strings owned by this instance so NatNet can keep raw pointers safely.
+    this->serverAddress_ = moCapPublisher->getServerAddress();
+    g_connectParams.serverAddress = this->serverAddress_.c_str();
 
-    std::string multiCastAddress_s = moCapPublisher->getMulticastAddress();
-    char* multiCastAddress = (char*) malloc(multiCastAddress_s.length()*sizeof(char));
-    strcpy(multiCastAddress, multiCastAddress_s.c_str());
-    g_connectParams.multicastAddress = (const char*) multiCastAddress;
+    this->multicastAddress_ = moCapPublisher->getMulticastAddress();
+    g_connectParams.multicastAddress = this->multicastAddress_.c_str();
     
     // Struct where the data description will be saved
     pDataDefs = NULL;

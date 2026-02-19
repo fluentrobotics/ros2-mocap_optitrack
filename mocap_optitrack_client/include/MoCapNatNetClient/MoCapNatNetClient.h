@@ -25,6 +25,8 @@ private:
     sDataDescriptions* pDataDefs;
     int g_analogSamplesPerMocapFrame = 0;
     MoCapPublisher* moCapPublisher;
+    std::string serverAddress_;
+    std::string multicastAddress_;
     //const char* server_address;
     //const char* multicast_address;
     bool recordingStarted_ = false;
